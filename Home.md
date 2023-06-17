@@ -23,6 +23,16 @@ nvm use --lts
 
 On Windows, use the LTS installer from [nodejs](https://nodejs.org/en/download).
 
+### Repacked app doesn't run or has black screen
+
+Sometimes you wanna decrypt the app and resign it to run on an unjailbroken device. This scenario hasn't been heavily tested. 
+
+Some of the apps consider this as a security threat, so their RASP ([Runtime application self-protection](https://en.wikipedia.org/wiki/Runtime_application_self-protection)) detect repacking by checking bundle id or code signature, etc. This may cause the app unable to run. The only way to handle this is to reverse engineer the RASP implementation case by case.
+
+If you see such issues, I would suggest you to enable `get-task-allow` in the entitlement and debug the repacked app directly with lldb. Or, at least check `idevicecrashreport` to see if it's RASP that terminated the app itself.
+
+And yeah, it's possible that bagbak rebuilt the decrypted binary with errors. In this case, I will try to fix them. But please debug first or at least give me some logs to check if it's the binary issue (not RASP).
+
 ### Deploy frida-server on rootless jailbreak
 
 Try `run-frida-server` of my another project [fruity-frida](https://github.com/ChiChou/fruity-frida/)
