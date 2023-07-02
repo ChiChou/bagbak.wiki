@@ -23,6 +23,41 @@ nvm use --lts
 
 On Windows, use the LTS installer from [nodejs](https://nodejs.org/en/download).
 
+### `Failed to attach to pid ####, skipping...` error
+
+This error usually happens to Extension process. It's very likely that your iOS version is lower than the app actually requires.
+
+It's possible that the app developer accidently used some recent API that's only available on systems higher than `MinimumOSVersion` they claimed.
+
+[#115](https://github.com/ChiChou/bagbak/issues/115)
+[#120](https://github.com/ChiChou/bagbak/issues/120)
+
+Bagbak ignores such crashes and move forward to save as much data as possible. You can check iOS crash logs (by using Xcode or open source tool `idevicecrashreport`).
+
+For example, here is a typical crash context that the app requires a framework (Charts.framework) that is only available on iOS 16+.
+
+```
+OS Version:          iPhone OS 14.2.1 (18B121)
+Release Type:        User
+Baseband Version:    1.14.06
+Report Version:      104
+
+Exception Type:  EXC_CRASH (SIGABRT)
+Exception Codes: 0x0000000000000000, 0x0000000000000000
+Exception Note:  EXC_CORPSE_NOTIFY
+Termination Description: DYLD, dyld: Using shared cache: [UUID] | Library not loaded: /System/Library/Frameworks/Charts.framework/Charts | Referenced from: /private/var/containers/Bundle/Application/[UUID]/Facebook.app/PlugIns/FBLockscreenWidgetExtension.appex/FBLockscreenWidgetExtension | Reason: image not found
+Triggered by Thread:  0
+
+Thread 0 Crashed:
+0   dyld                          	0x0000000103383440 __abort_with_payload + 8
+1   dyld                          	0x000000010338b6e0 abort_with_payload_wrapper_internal + 104
+2   dyld                          	0x000000010338b714 __unw_set_reg.cold.1 + 0
+3   dyld                          	0x000000010333105c dyld::fastBindLazySymbol(ImageLoader**, unsigned long) + 0
+4   dyld                          	0x00000001033340b8 dyld::_main(macho_header const*, unsigned long, int, char const**, char const**, char const**, unsigned long*) + 6316
+5   dyld                          	0x000000010332d258 dyldbootstrap::start(dyld3::MachOLoaded const*, int, char const**, dyld3::MachOLoaded const*, unsigned long*) + 476
+6   dyld                          	0x000000010332d038 _dyld_start + 56
+```
+
 ### Repacked app doesn't run or has black screen
 
 Sometimes you wanna decrypt the app and resign it to run on an unjailbroken device. This scenario hasn't been heavily tested. 
