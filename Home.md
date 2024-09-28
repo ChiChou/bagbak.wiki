@@ -5,11 +5,10 @@
 You may find these in the error output:
 
 ```
-npm ERR! command sh -c prebuild-install || node-gyp rebuild
 npm ERR! prebuild-install warn install No prebuilt binaries found
 ```
 
-This means that your nodejs version is either too high or too low that frida does not provide prebuilt binaries for it. You can always compile from the source by cloning [https://github.com/frida/frida.git](https://github.com/frida/frida), then follow the instructions of [frida-node](https://github.com/frida/frida-node) to install from source.
+This means that your nodejs version is either too high or too low that frida does not provide prebuilt binaries for it. You can always compile from the source by cloning [frida-node](https://github.com/frida/frida-node).
 
 However, the easiest way is to change your nodejs runtime version. Usually LTS will be supported. 
 
@@ -23,16 +22,16 @@ nvm use --lts
 
 On Windows, use the LTS installer from [nodejs](https://nodejs.org/en/download).
 
-### `Failed to attach to pid ####, skipping...` error
+### `Executable is not within any extension`
 
-This error usually happens to Extension process. It's very likely that your iOS version is lower than the app actually requires.
+This error happens to Extension process. It's very likely that your iOS version is lower than the app actually requires.
 
-It's possible that the app developer accidently used some recent API that's only available on systems higher than `MinimumOSVersion` they claimed.
+It's possible that the app developer declared wrong `MinimumOSVersion` so the app could be installed, but could not run.
 
 [#115](https://github.com/ChiChou/bagbak/issues/115)
 [#120](https://github.com/ChiChou/bagbak/issues/120)
 
-Bagbak ignores such crashes and move forward to save as much data as possible. You can check iOS crash logs (by using Xcode or open source tool `idevicecrashreport`).
+You can check iOS crash logs (by using Xcode or open source tool `idevicecrashreport`).
 
 For example, here is a typical crash context that the app requires a framework (Charts.framework) that is only available on iOS 16+.
 
@@ -67,10 +66,6 @@ Some of the apps consider this as a security threat, so their RASP ([Runtime app
 If you see such issues, I would suggest you to enable `get-task-allow` in the entitlement and debug the repacked app directly with lldb. Or, at least check `idevicecrashreport` to see if it's RASP that terminated the app itself.
 
 And yeah, it's possible that bagbak rebuilt the decrypted binary with errors. In this case, I will try to fix them. But please debug first or at least give me some logs to check if it's the binary issue (not RASP).
-
-### Deploy frida-server on rootless jailbreak
-
-Try `run-frida-server` of my another project [fruity-frida](https://github.com/ChiChou/fruity-frida/)
 
 ### 中国大陆用户使用 npm
 
